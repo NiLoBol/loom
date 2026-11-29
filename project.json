@@ -1,0 +1,7 @@
+{
+  "name": "Loom",
+  "mode": "dev",
+  "description": "design-system CMS — หน้าตาอยู่ในโค้ด (design system) การประกอบหน้าอยู่ใน DB, MCP สำหรับ AI",
+  "deploy": { "provider": "vercel", "projectId": "loom-ds", "domain": "loom-ds.vercel.app" },
+  "protected": ["src/ds/tokens.css", "src/ds/kit.tsx"]
+}

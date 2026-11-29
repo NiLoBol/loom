@@ -1,0 +1,254 @@
+/* Loom — content group (CardGrid, ArticleList, Prose, Gallery, Table)
+   สี/ระยะ/radius ทุกค่ามาจาก tokens.css — ห้ามใส่ hex ในไฟล์นี้ */
+
+/* ---------- section header ที่ใช้ร่วมกัน ---------- */
+.lc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s5);
+  margin-bottom: var(--s6);
+}
+.lc-head__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+.lc-head__text .l-lede { max-width: 56ch; }
+.lc-head__aside { flex: 0 0 auto; }
+@media (max-width: 620px) {
+  .lc-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s4);
+    margin-bottom: var(--s5);
+  }
+}
+
+/* ---------- CardGrid ---------- */
+.lc-cg__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  height: 100%;
+}
+.lc-cg__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.lc-cg__num {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+}
+.lc-cg__title { color: var(--ink); }
+.lc-cg__text .l-p {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: none;
+}
+.lc-cg .lc-cg__foot {
+  margin-top: auto;
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  gap: var(--s2);
+}
+.lc-cg .lc-cg__foot .l-row { align-items: center; }
+.lc-cg__foot .l-small { color: var(--ink-3); }
+.lc-cg__go {
+  display: inline-flex;
+  color: var(--ink-3);
+  transition: color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.lc-cg .l-card--hover:hover .lc-cg__go { color: var(--brand); transform: translateX(3px); }
+.lc-cg .l-card--hover:hover .lc-cg__title { color: var(--brand); }
+.lc-cg__title { transition: color var(--dur) var(--ease); }
+.lc-cg .l-card--soft .lc-cg__num { color: var(--brand); }
+.lc-cg .l-card--soft .lc-cg__foot { border-top-color: var(--line-2); }
+
+/* ---------- ArticleList ---------- */
+.lc-al {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lc-al > li { border-top: 1px solid var(--line); }
+.lc-al > li:last-child { border-bottom: 1px solid var(--line); }
+.lc-al__row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) 26px;
+  align-items: start;
+  gap: var(--s5);
+  padding: var(--s5) 0;
+  min-height: 44px;
+}
+.lc-al__date {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.lc-al__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+.lc-al__tag {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--brand);
+}
+.lc-al__title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: color var(--dur) var(--ease);
+}
+.lc-al__ex {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.6;
+  max-width: 64ch;
+}
+.lc-al__go {
+  align-self: center;
+  display: inline-flex;
+  color: var(--ink-3);
+  transition: color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.lc-al__row:hover .lc-al__title { color: var(--brand); }
+.lc-al__row:hover .lc-al__go { color: var(--brand); transform: translateX(3px); }
+.lc-al__empty {
+  padding: var(--s5) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 620px) {
+  .lc-al__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+    padding: var(--s4) 0;
+  }
+  .lc-al__go { display: none; }
+  .lc-al__title { font-size: var(--fs-base); }
+}
+
+/* ---------- Prose ---------- */
+.lc-prose { max-width: 620px; }
+.lc-prose--wide { max-width: 720px; }
+.lc-prose__title { margin-bottom: var(--s5); }
+.lc-prose__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.lc-prose__block + .lc-prose__block { margin-top: var(--s6); }
+.lc-prose__h { color: var(--ink); }
+.lc-prose .l-p {
+  max-width: none;
+  line-height: 1.75;
+}
+.lc-prose__lead .l-p {
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.lc-prose__ul {
+  margin: 0;
+  padding-left: var(--s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.lc-prose__ul li::marker { color: var(--brand); }
+@media (max-width: 620px) {
+  .lc-prose .l-p,
+  .lc-prose__lead .l-p { font-size: var(--fs-base); }
+  .lc-prose__block + .lc-prose__block { margin-top: var(--s5); }
+}
+
+/* ---------- Gallery ---------- */
+.lc-gal__item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.lc-gal__item .l-media img { transition: transform 420ms var(--ease); }
+.lc-gal__cap {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+@media (hover: hover) {
+  .lc-gal__item:hover .l-media img { transform: scale(1.03); }
+}
+
+/* ---------- Table ---------- */
+.lc-tbl__wrap {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.lc-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.lc-tbl th,
+.lc-tbl td {
+  padding: var(--s3) var(--s4);
+  text-align: left;
+  vertical-align: top;
+}
+.lc-tbl thead th {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line-2);
+}
+.lc-tbl tbody tr:nth-child(even) { background: var(--surface-2); }
+.lc-tbl td {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.lc-tbl .lc-tbl__key {
+  color: var(--ink);
+  font-weight: 600;
+}
+.lc-tbl__note { margin-top: var(--s3); }
+@media (max-width: 620px) {
+  .lc-tbl { min-width: 520px; }
+  .lc-tbl th,
+  .lc-tbl td { padding: var(--s3); }
+}
+
+/* ---------- motion opt-out ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lc-cg__go,
+  .lc-cg__title,
+  .lc-al__go,
+  .lc-al__title,
+  .lc-gal__item .l-media img { transition: none; }
+  .lc-gal__item:hover .l-media img { transform: none; }
+}
