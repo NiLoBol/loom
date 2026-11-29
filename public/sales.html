@@ -7,7 +7,7 @@
 <meta name="description" content="Loom ให้ทีมการตลาดประกอบหน้าเว็บจาก design system ของตัวเอง หน้าใหม่ขึ้นจริงในไม่กี่วินาที ไม่ต้อง deploy และไม่ต้องรอคิว dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Trirong:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Trirong:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* ---------- tokens: ค่าทั้งหมดมาจาก DESIGN.md ข้อ 5–7 ---------- */
 :root{
@@ -16,7 +16,8 @@
   --ink:#0F1113;
   --ink-2:#4A5157;
   --line:#E2E5E1;
-  --line-strong:#8B9490;      /* ขอบช่องกรอก ≥3:1 (a11y token, ไม่ใช่ accent ที่สอง) */
+  --grid:#DFE2DD;            /* เส้นกริดของ hero — neutral ที่ derive จาก line (ไม่ใช่ accent) */
+  --line-strong:#8B9490;     /* ขอบช่องกรอก ≥3:1 (a11y token, ไม่ใช่ accent ที่สอง) */
   --accent:#0D5C4F;
   --r:6px;
   --maxw:1120px;
@@ -76,7 +77,7 @@ a{color:inherit}
 .hero{position:relative;padding-block:40px 48px}
 @media(min-width:768px){.hero{padding-block:72px 80px}}
 .hero::before{content:"";position:absolute;left:0;right:0;top:-64px;height:calc(100% + 200px);z-index:0;pointer-events:none;
-  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
   background-size:96px 96px;
   -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.38) 62%,transparent 100%);
   mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.38) 62%,transparent 100%)}
@@ -90,13 +91,15 @@ a{color:inherit}
 .link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .link:hover{text-decoration-thickness:2px}
 /* หน้าย่อ = หลักฐานเชิงภาพ วาดด้วย CSS ล้วน */
-.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:32px}
-@media(min-width:900px){.pages{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}}
+.hero-in{display:grid;gap:32px}
+@media(min-width:1024px){.hero-in{grid-template-columns:minmax(0,1fr) 420px;gap:64px;align-items:end}}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:32px;max-width:480px}
+@media(min-width:1024px){.pages{margin-top:0}}
 .pg{display:grid;gap:8px;text-decoration:none;color:var(--ink);padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .1s var(--ease),transform .1s var(--ease)}
 .pg:hover{border-color:var(--line-strong)}
 .pg:active{transform:translateY(1px)}
 .pg-name{font-size:var(--t-small);line-height:1.55;color:var(--ink-2);font-weight:500}
-.wf{display:grid;gap:5px;align-content:start;height:104px;padding:2px}
+.wf{display:grid;gap:5px;align-content:start;aspect-ratio:4/3;padding:2px}
 .wf-bar{display:block;height:5px;background:var(--line);border-radius:1px}
 .wf-bar.w9{width:92%}.wf-bar.w7{width:72%}.wf-bar.w5{width:52%}.wf-bar.w3{width:34%}
 .wf-head{display:flex;gap:4px;margin-bottom:3px}
@@ -160,7 +163,8 @@ a{color:inherit}
 }
 /* ---------- ราคา ---------- */
 .plans{margin-top:32px;display:grid;gap:16px}
-@media(min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}}
+/* คอลัมน์เท่ากัน + ปุ่มชิดล่าง = ตาเทียบคอลัมน์แบบตาราง (Compare) */
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:16px}
 .plan-pick{background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
 .plan-top{display:grid;gap:4px}
@@ -196,7 +200,8 @@ details p{padding-bottom:20px;color:var(--ink-2);line-height:1.68;max-width:46em
 .form{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:24px;display:grid;gap:16px}
 .field{display:grid;gap:6px}
 .field label{font-size:var(--t-small);color:var(--ink-2);font-weight:500;line-height:1.55}
-.field input,.field textarea{width:100%;min-height:48px;padding:12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:var(--t-body);line-height:1.5}
+/* พื้นขาว + ขอบ #8B9490 = 3.12:1 บนพื้นของตัวเอง (R18) */
+.field input,.field textarea{width:100%;min-height:48px;padding:12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:var(--t-body);line-height:1.5}
 .field textarea{min-height:112px;resize:vertical}
 .field input:hover,.field textarea:hover{border-color:var(--ink-2)}
 .field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
@@ -243,7 +248,7 @@ details p{padding-bottom:20px;color:var(--ink-2);line-height:1.68;max-width:46em
     <div class="hero-copy">
       <p class="kicker">สำหรับทีมการตลาดที่ต้องเปิดหน้าใหม่ทุกสัปดาห์</p>
       <h1>เปิดหน้าใหม่ได้เอง ไม่ต้องรอ deploy</h1>
-      <p class="lede">พิมพ์โจทย์เป็นภาษาไทย AI ประกอบหน้าให้จาก design system ของทีมคุณ หน้าใหม่ขึ้นบนเว็บจริงในไม่กี่วินาที สี ฟอนต์ และระยะตรงแบรนด์ทุกหน้า และถ้าประกอบผิด ระบบไม่ยอมบันทึก</p>
+      <p class="lede">บอกโจทย์เป็นภาษาไทย AI ประกอบหน้าให้จาก design system ของทีมคุณ ขึ้นบนเว็บจริงในไม่กี่วินาที สีและฟอนต์ตรงแบรนด์ทุกหน้า</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#contact">นัดดูระบบ 20 นาที</a>
         <a class="link" href="#proof">ดูหลักฐานก่อนก็ได้</a>
@@ -301,7 +306,7 @@ details p{padding-bottom:20px;color:var(--ink-2);line-height:1.68;max-width:46em
           <div class="row"><p class="pain">หน้าแคมเปญเข้าคิว dev เป็นสัปดาห์</p><p class="fix">ทีมคุณเปิดหน้าเองได้ทันทีที่ต้องการ</p></div>
           <div class="row"><p class="pain">แก้คำผิดบรรทัดเดียว ต้องรอ deploy รอบถัดไป</p><p class="fix">แก้แล้วขึ้นบนเว็บทันที ไม่มี build คั่นกลาง</p></div>
           <div class="row"><p class="pain">แต่ละหน้าตั้งสีและฟอนต์เอง เว็บเลยดูหลุดแบรนด์</p><p class="fix">ทุกหน้าดึงสี ฟอนต์ และระยะจาก token ชุดเดียวกัน</p></div>
-          <div class="row"><p class="pain">กลัวหน้าที่ AI ทำขึ้นจะเพี้ยนแล้วหลุดขึ้น production</p><p class="fix">ระบบตรวจโครงหน้าและ props ก่อนบันทึก หน้าที่ไม่ผ่านจึงไม่ถูกบันทึก</p></div>
+          <div class="row"><p class="pain">กลัวหน้าที่ AI ทำขึ้นจะเพี้ยนแล้วหลุดขึ้น production</p><p class="fix">ระบบตรวจความถูกต้องของหน้าก่อนบันทึก หน้าที่ไม่ผ่านจึงไม่ถูกบันทึก</p></div>
         </div>
       </div>
     </div>
@@ -359,7 +364,7 @@ details p{padding-bottom:20px;color:var(--ink-2);line-height:1.68;max-width:46em
           <div class="step">
             <span class="step-kicker num">ขั้นที่ 2</span>
             <h3>ระบบประกอบหน้าให้</h3>
-            <p>AI เลือกจาก 18 component ที่ทีมคุณออกแบบไว้ แล้วตรวจ props ของแต่ละตัวก่อนบันทึก หน้าไหนไม่ผ่านการตรวจก็ไม่ถูกบันทึก</p>
+            <p>ระบบเลือกองค์ประกอบจากของที่ทีมคุณออกแบบไว้ให้ แล้วตรวจความถูกต้องก่อนบันทึก หน้าไหนไม่ผ่านก็ไม่ถูกบันทึก</p>
             <p class="small-detail">หน้าเสียจึงไม่มีทางขึ้น production</p>
           </div>
           <div class="step">
@@ -401,7 +406,7 @@ details p{padding-bottom:20px;color:var(--ink-2);line-height:1.68;max-width:46em
             <div class="plan-top">
               <p class="plan-tag">แนะนำสำหรับทีมที่มีแคมเปญตลอดปี</p>
               <h3>Studio</h3>
-              <p class="plan-who">ทีมการตลาดที่ต้องเปิดหน้าใหม่ทุกสัปดาห์</p>
+              <p class="plan-who">มีแคมเปญต่อเนื่อง ต้องเปิดหน้าใหม่บ่อย</p>
             </div>
             <p class="price num"><b>฿4,900</b><span>/ เดือน</span></p>
             <ul>
@@ -430,7 +435,7 @@ details p{padding-bottom:20px;color:var(--ink-2);line-height:1.68;max-width:46em
             <a class="btn btn-quiet btn-block" href="#contact">คุยเรื่องหลายแบรนด์</a>
           </div>
         </div>
-        <p class="note">ราคายังไม่รวม VAT ยกเลิกก่อนรอบบิลถัดไปได้โดยไม่ต้องบอกล่วงหน้าสามเดือน</p>
+        <p class="note">ยกเลิกได้ก่อนรอบบิลถัดไป ไม่ต้องแจ้งล่วงหน้า</p>
       </div>
     </div>
   </div>
@@ -453,7 +458,7 @@ details p{padding-bottom:20px;color:var(--ink-2);line-height:1.68;max-width:46em
           </details>
           <details>
             <summary><span>หน้าที่ AI ทำขึ้นจะพังขึ้นเว็บไหม</span><span class="ic" aria-hidden="true"></span></summary>
-            <p>ระบบตรวจ props ของทุก component ก่อนบันทึก หน้าที่ไม่ผ่านการตรวจจะไม่ถูกบันทึก จึงไม่มีทางหลุดขึ้น production</p>
+            <p>ระบบตรวจความถูกต้องของทุกองค์ประกอบก่อนบันทึก หน้าที่ไม่ผ่านการตรวจจะไม่ถูกบันทึก จึงไม่มีทางหลุดขึ้น production</p>
           </details>
           <details>
             <summary><span>หน้าเว็บเก็บไว้ที่ไหน ย้ายออกได้ไหม</span><span class="ic" aria-hidden="true"></span></summary>
