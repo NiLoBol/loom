@@ -51,12 +51,12 @@ body {
   letter-spacing: 0;
 }
 .l-h1 {
-  font-size: clamp(2.1rem, 5.1vw, 3.4rem);
-  line-height: 1.3;
+  font-size: clamp(1.95rem, 4.7vw, 3.2rem);
+  line-height: 1.36;
 }
 .l-h2 {
-  font-size: clamp(1.55rem, 3.1vw, 2.15rem);
-  line-height: 1.36;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  line-height: 1.4;
 }
 .l-h3, .l-h4 {
   font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
@@ -69,9 +69,9 @@ body {
 
 .l-lede {
   font-size: clamp(1.05rem, 1.05rem + .5vw, 1.2rem);
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--ink-2);
-  max-width: 54ch;
+  max-width: 52ch;
 }
 .l-p { line-height: 1.75; }
 .l-small {
