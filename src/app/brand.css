@@ -1,0 +1,130 @@
+/* brand.css — ชั้นแบรนด์/ตัวอักษร (โหลดหลัง tokens.css: override ได้ ไม่แตะไฟล์ที่ล็อก)
+   ทิศทาง: editorial-technical — ไทย serif สำหรับหัวข้อ, sans มนุษย์สำหรับเนื้อหา, เขียว pine เป็น accent เดียว */
+
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --surface-2: #eef0ec;
+  --surface-3: #e3e6e0;
+  --ink: #0f1113;
+  --ink-2: #4a5157;
+  --ink-3: #767d82;
+  --line: #e2e5e1;
+  --line-2: #cfd4ce;
+  --brand: #0d5c4f;
+  --brand-ink: #f6f7f5;
+  --brand-soft: #e4efea;
+  --brand-deep: #0a4a3f;
+  --fs-base: 17px;
+  --fs-lg: 19px;
+  --sh-1: 0 1px 0 rgba(15, 17, 19, .04), 0 10px 24px -20px rgba(15, 17, 19, .35);
+  --sh-2: 0 1px 0 rgba(15, 17, 19, .05), 0 30px 50px -30px rgba(15, 17, 19, .4);
+}
+
+[data-theme='dark'] {
+  --bg: #0f1113;
+  --surface: #16191b;
+  --surface-2: #1c2022;
+  --surface-3: #23282a;
+  --ink: #f0f2f0;
+  --ink-2: #b3bab6;
+  --ink-3: #8b928e;
+  --line: rgba(255, 255, 255, .09);
+  --line-2: rgba(255, 255, 255, .16);
+  --brand: #5ec2a8;
+  --brand-ink: #0f1113;
+  --brand-soft: #17332c;
+  --brand-deep: #a9e6d6;
+}
+
+body {
+  font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.68;
+  letter-spacing: 0;
+}
+
+/* ---------- headings: serif display, ไทยห้าม tracking ลบ ---------- */
+.l-h1, .l-h2 {
+  font-family: 'Trirong', 'IBM Plex Sans Thai', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.l-h1 {
+  font-size: clamp(2.1rem, 5.1vw, 3.4rem);
+  line-height: 1.3;
+}
+.l-h2 {
+  font-size: clamp(1.55rem, 3.1vw, 2.15rem);
+  line-height: 1.36;
+}
+.l-h3, .l-h4 {
+  font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+.l-h3 { font-size: 1.15rem; }
+.l-h4 { font-size: 1.02rem; }
+
+.l-lede {
+  font-size: clamp(1.05rem, 1.05rem + .5vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 54ch;
+}
+.l-p { line-height: 1.75; }
+.l-small {
+  font-size: 13.5px;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  color: var(--ink-2);
+}
+
+/* ป้ายเล็ก: ไทยไม่ต้อง uppercase / ไม่ต้อง tracking กว้าง */
+.l-eyebrow {
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  text-transform: none;
+  letter-spacing: .02em;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+/* ---------- surfaces: เส้นบางแทนเงานุ่มทุกใบ ---------- */
+.l-card {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.l-card--hover { transition: transform 200ms cubic-bezier(.23, 1, .32, 1), border-color 200ms, box-shadow 200ms; }
+.l-card--hover:hover { transform: translateY(-2px); box-shadow: var(--sh-1); border-color: var(--line-2); }
+.l-badge { border-radius: 7px; letter-spacing: .01em; }
+
+/* ---------- ปุ่ม: มนแต่ไม่เป็น pill ทุกใบ ---------- */
+.l-btn {
+  border-radius: 11px;
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-weight: 600;
+  letter-spacing: .01em;
+  min-height: 46px;
+  padding: 11px 20px;
+  transition: background 160ms cubic-bezier(.23, 1, .32, 1), border-color 160ms, opacity 160ms, transform 90ms;
+}
+.l-btn:hover { opacity: 1; background: color-mix(in srgb, var(--btn-bg) 88%, var(--ink)); }
+.l-btn--ghost:hover { background: var(--surface-2); }
+.l-btn:active { transform: translateY(1px); }
+.l-btn--brand:hover { background: var(--brand-deep); }
+[data-theme='dark'] .l-btn--brand:hover { background: color-mix(in srgb, var(--brand) 84%, white); }
+
+/* ---------- จังหวะหน้า ---------- */
+.l-sec { padding: clamp(56px, 6.5vw, 96px) 0; }
+.l-sec--lg { padding: clamp(64px, 8vw, 120px) 0; }
+.l-sec--sm { padding: clamp(40px, 5vw, 64px) 0; }
+
+/* ตัวเลข: ใช้ tabular เพื่อให้หลักตรงกัน */
+.l-sec [style*='font-variant'], .l-small, .l-eyebrow { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

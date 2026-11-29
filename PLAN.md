@@ -44,7 +44,9 @@ data/seed/*.json                เนื้อหาหน้าเดโม
 5. สกรีนช็อตหน้าเว็บจริงจากมือถือดูดี (ไม่ล้น/ไม่ทับ) — เทียบกับเดโมเก่าได้
 
 ## สถานะ
-- [ ] foundation (tokens/kit/types/render/db/api) — กำลังทำ
-- [ ] groups: hero / marketing / content (ซัพเขียนตามสัญญาใน types.ts)
-- [ ] deploy Vercel + seed + ตรวจ 200 ทุกหน้า
-- [ ] สกิล `loom-ds` (กติกา reuse vs new)
+- [x] foundation (tokens/kit/types/render/store/api) — เสร็จ
+- [x] groups: chrome / marketing / content = 18 component (ซัพเขียน marketing กับ content ตามสัญญาใน types.ts)
+- [x] deploy: **VM + Coolify + git** (`loom.131199999.xyz`, app `siobxf8tb2owyqcacve6zaoo`, repo `NiLoBol/loom`) — 2026-11-29
+- [x] seed 7 หน้า + 3 บทความ ผ่าน MCP → 200 ทุกหน้า, ไม่มี deploy คั่น (พิสูจน์ "ไม่ต้อง deploy")
+- [x] สกิล `loom-ds` (กติกา reuse vs new + วงจร deploy + กับดัก)
+- [ ] ต่อยอด: admin ให้คนแก้หน้า · preview/draft · contrast ของข้อความเล็ก
