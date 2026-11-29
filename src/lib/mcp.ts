@@ -3,7 +3,7 @@ import { validateBlocks } from '@/ds/render';
 import type { Block } from '@/ds/types';
 import { deletePage, getPageRaw, listPages, savePage, setStatus, getSettingsRaw, saveSettings } from './pages';
 import { listContent, upsertContent, deleteContent } from './content';
-import { db } from './db';
+import { listDir } from './store';
 
 const S = (type: string, desc: string) => ({ type, description: desc });
 const obj = (props: Record<string, any>, required: string[] = []) => ({
@@ -69,12 +69,13 @@ export const TOOLS = [
 ];
 
 async function stats() {
-  const d = await db();
+  const pages: string[] = await listDir('pages').catch(() => []);
+  const posts: string[] = await listDir('content/post').catch(() => []);
   return {
-    pages: await d.collection('pages').countDocuments({}),
-    content: await d.collection('content').countDocuments({}),
+    pages: pages.length,
+    content: posts.length,
     components: CATALOG.length,
-    slugs: (await d.collection('pages').find({}, { projection: { slug: 1, status: 1, title: 1 } }).toArray()),
+    slugs: await listPages(),
   };
 }
 
