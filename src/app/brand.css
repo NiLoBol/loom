@@ -52,7 +52,7 @@ body {
 }
 .l-h1 {
   font-size: clamp(1.95rem, 4.7vw, 3.2rem);
-  line-height: 1.36;
+  line-height: 1.4;
 }
 .l-h2 {
   font-size: clamp(1.5rem, 3vw, 2.05rem);

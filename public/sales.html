@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loom — เปิดหน้าใหม่ได้เอง ไม่ต้องรอ deploy</title>
+<meta name="description" content="Loom ให้ทีมการตลาดประกอบหน้าเว็บจาก design system ของตัวเอง หน้าใหม่ขึ้นจริงในไม่กี่วินาที ไม่ต้อง deploy และไม่ต้องรอคิว dev">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Trirong:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens: ค่าทั้งหมดมาจาก DESIGN.md ข้อ 5–7 ---------- */
+:root{
+  --paper:#F6F7F5;
+  --surface:#FFFFFF;
+  --ink:#0F1113;
+  --ink-2:#4A5157;
+  --line:#E2E5E1;
+  --line-strong:#8B9490;      /* ขอบช่องกรอก ≥3:1 (a11y token, ไม่ใช่ accent ที่สอง) */
+  --accent:#0D5C4F;
+  --r:6px;
+  --maxw:1120px;
+  --t-display:clamp(2.4rem,5vw,4rem);
+  --t-h2:clamp(1.625rem,3vw,1.875rem);
+  --t-h3:1.3125rem;
+  --t-body:1.0625rem;
+  --t-small:0.84375rem;
+  --font-display:'Trirong','Noto Serif Thai',Georgia,serif;
+  --font-body:'IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:var(--t-body);line-height:1.68;font-weight:400;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:500;letter-spacing:0}
+h1{font-size:var(--t-display);line-height:1.3;font-weight:600}
+h2{font-size:var(--t-h2);line-height:1.35}
+h3{font-size:var(--t-h3);line-height:1.45;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:16px}
+@media(min-width:640px){.wrap{padding-inline:24px}}
+@media(min-width:1024px){.wrap{padding-inline:32px}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary:focus-visible,.btn-quiet:focus-visible{outline-offset:3px}
+.sec{scroll-margin-top:80px;border-top:1px solid var(--line);padding-block:48px}
+@media(min-width:768px){.sec{padding-block:96px}}
+/* ---------- ปุ่ม ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:var(--r);border:1px solid transparent;font-family:inherit;font-size:var(--t-body);font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .1s var(--ease),border-color .1s var(--ease),color .1s var(--ease),transform .1s var(--ease)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn-primary:hover{background:color-mix(in srgb,var(--accent),#000 12%);border-color:color-mix(in srgb,var(--accent),#000 12%)}
+.btn-primary:active{background:color-mix(in srgb,var(--accent),#000 22%);transform:translateY(1px)}
+.btn-primary:focus-visible{outline-color:var(--ink)}
+.btn-quiet{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-quiet:hover{background:var(--surface);border-color:var(--line-strong)}
+.btn-quiet:active{background:var(--paper);transform:translateY(1px)}
+.btn-block{width:100%}
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px;text-decoration:none;color:var(--ink)}
+.mark{width:14px;height:14px;border:1px solid var(--ink);position:relative;flex:0 0 auto}
+.mark::after{content:"";position:absolute;inset:3px;background:var(--ink)}
+.brand-name{font-family:var(--font-display);font-weight:600;font-size:1.375rem;line-height:1}
+.nav-links{display:none}
+@media(min-width:900px){.nav-links{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:16px}}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:4px;text-decoration:none;color:var(--ink-2);font-size:var(--t-body)}
+.nav-link:hover{color:var(--ink);background:var(--surface)}
+.nav-cta{background:transparent;border-color:var(--line);color:var(--ink)}
+.nav-cta:hover{background:var(--surface);border-color:var(--line-strong)}
+@media(min-width:900px){.nav-cta{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+ .nav-cta:hover{background:color-mix(in srgb,var(--accent),#000 12%);border-color:color-mix(in srgb,var(--accent),#000 12%)}}
+/* ---------- hero + กริดที่ไหลลงมา (จังหวะเดียวที่ให้จำ) ---------- */
+.hero{position:relative;padding-block:40px 48px}
+@media(min-width:768px){.hero{padding-block:72px 80px}}
+.hero::before{content:"";position:absolute;left:0;right:0;top:-64px;height:calc(100% + 200px);z-index:0;pointer-events:none;
+  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);
+  background-size:96px 96px;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.38) 62%,transparent 100%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.38) 62%,transparent 100%)}
+.hero-in{position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-small);line-height:1.55;color:var(--ink-2);font-weight:500;margin-bottom:16px}
+.kicker::before{content:"";width:6px;height:6px;background:var(--ink);flex:0 0 auto}
+.hero h1{margin-bottom:16px;max-width:20em}
+.lede{font-size:var(--t-body);line-height:1.68;color:var(--ink-2);max-width:40em}
+.hero .lede{margin-bottom:24px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.link:hover{text-decoration-thickness:2px}
+/* หน้าย่อ = หลักฐานเชิงภาพ วาดด้วย CSS ล้วน */
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:32px}
+@media(min-width:900px){.pages{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}}
+.pg{display:grid;gap:8px;text-decoration:none;color:var(--ink);padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .1s var(--ease),transform .1s var(--ease)}
+.pg:hover{border-color:var(--line-strong)}
+.pg:active{transform:translateY(1px)}
+.pg-name{font-size:var(--t-small);line-height:1.55;color:var(--ink-2);font-weight:500}
+.wf{display:grid;gap:5px;align-content:start;height:104px;padding:2px}
+.wf-bar{display:block;height:5px;background:var(--line);border-radius:1px}
+.wf-bar.w9{width:92%}.wf-bar.w7{width:72%}.wf-bar.w5{width:52%}.wf-bar.w3{width:34%}
+.wf-head{display:flex;gap:4px;margin-bottom:3px}
+.wf-dot{display:block;width:5px;height:5px;background:var(--line-strong);opacity:.45}
+.wf-cta{display:block;width:44%;height:8px;background:var(--ink-2);opacity:.55;margin-top:3px;border-radius:1px}
+.wf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:2px}
+.wf-box{display:block;height:42px;border:1px solid var(--line);border-radius:2px}
+.wf-list{display:grid;gap:4px;margin-top:2px}
+.wf-rowitem{display:block;height:12px;border-top:1px solid var(--line)}
+.cap{font-size:var(--t-small);line-height:1.55;color:var(--ink-2);margin-top:12px;overflow-wrap:anywhere}
+/* ---------- section frame ---------- */
+.sec-grid{display:grid;gap:16px}
+@media(min-width:900px){.sec-grid{grid-template-columns:176px minmax(0,1fr);column-gap:48px}}
+.sec-label{font-size:var(--t-small);color:var(--ink-2);font-weight:500;line-height:1.55}
+.sec-label span{display:inline-flex;align-items:center;gap:8px}
+.sec-label span::before{content:"";width:6px;height:6px;background:var(--ink);flex:0 0 auto}
+.sec-body h2{max-width:24em}
+.sec-body .lede{margin-top:16px}
+/* ---------- แถวเทียบปัญหา → ทางออก ---------- */
+.rows{margin-top:32px}
+.rows-head{display:none}
+@media(min-width:768px){.rows-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-bottom:8px;font-size:var(--t-small);color:var(--ink-2);font-weight:500}}
+.row{display:grid;gap:6px;padding-block:16px;border-top:1px solid var(--line)}
+@media(min-width:768px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:20px;align-items:start}}
+.row .pain{color:var(--ink-2);line-height:1.68}
+.row .fix{color:var(--ink);font-weight:500;line-height:1.68}
+/* ---------- ตัวเลข ---------- */
+.figs{margin-top:32px;border-top:1px solid var(--line)}
+@media(min-width:768px){.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fig{padding-block:20px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+@media(min-width:768px){.fig{padding:24px 24px 24px 0;border-bottom:0;border-right:1px solid var(--line)}
+ .fig:last-child{border-right:0}
+ .fig:not(:first-child){padding-left:24px}}
+.fig-v{font-size:var(--t-h2);font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.fig-l{font-size:var(--t-small);line-height:1.55;color:var(--ink-2)}
+/* ---------- หน้ารายการ ---------- */
+.pagerows{margin-top:32px}
+.page-row{display:grid;gap:4px;padding-block:16px;min-height:64px;align-content:center;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background-color .1s var(--ease)}
+.page-row:hover{background:var(--surface)}
+@media(min-width:768px){.page-row{grid-template-columns:112px minmax(0,1fr) 80px;gap:24px;align-items:center;padding-block:20px}}
+.page-path{font-size:var(--t-small);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.page-desc{line-height:1.6}
+.page-open{font-size:var(--t-small);color:var(--accent);font-weight:500}
+.note{font-size:var(--t-small);line-height:1.55;color:var(--ink-2);margin-top:16px}
+/* ---------- ไทม์ไลน์ ---------- */
+.tl{margin-top:32px;display:grid}
+.step{position:relative;padding:0 0 32px 32px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;background:var(--ink)}
+.step::after{content:"";position:absolute;left:4px;top:20px;bottom:-2px;width:1px;background:var(--line)}
+.step:last-child::after{display:none}
+.step-kicker{font-size:var(--t-small);color:var(--ink-2);font-weight:500;font-variant-numeric:tabular-nums;display:block;margin-bottom:4px}
+.step p{margin-top:8px;color:var(--ink-2);line-height:1.68;max-width:44em}
+.step .small-detail{font-size:var(--t-small);color:var(--ink);font-weight:500;margin-top:12px;line-height:1.55}
+@media(min-width:900px){
+ .tl{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+ .step{padding:32px 24px 0 0}
+ .step::before{top:-5px;left:0}
+ .step::after{display:none}
+ .step:not(:first-child){padding-left:24px;border-left:1px solid var(--line)}
+}
+/* ---------- ราคา ---------- */
+.plans{margin-top:32px;display:grid;gap:16px}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:16px}
+.plan-pick{background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.plan-top{display:grid;gap:4px}
+.plan-tag{font-size:var(--t-small);color:var(--accent);font-weight:600}
+.plan h3{font-size:var(--t-h3)}
+.plan-who{font-size:var(--t-small);color:var(--ink-2);line-height:1.55;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.price b{font-size:var(--t-h3);font-weight:500}
+.price span{font-size:var(--t-small);color:var(--ink-2)}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;flex:1}
+.plan li{padding-block:10px;border-top:1px solid var(--line);line-height:1.55}
+/* ---------- FAQ ---------- */
+.faq{margin-top:32px;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+details summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;align-items:center;min-height:56px;padding-block:16px;cursor:pointer;font-weight:500;line-height:1.55}
+details summary::-webkit-details-marker{display:none}
+details summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ic{position:relative;width:14px;height:14px;justify-self:end}
+.ic::before,.ic::after{content:"";position:absolute;background:var(--ink);transition:transform .15s var(--ease)}
+.ic::before{left:0;right:0;top:6px;height:1.5px}
+.ic::after{top:0;bottom:0;left:6px;width:1.5px}
+details[open] .ic::after{transform:rotate(90deg)}
+details p{padding-bottom:20px;color:var(--ink-2);line-height:1.68;max-width:46em}
+/* ---------- ปิดท้าย + ฟอร์ม ---------- */
+.contact{background:var(--ink);color:var(--paper);border-top:0;padding-block:56px;scroll-margin-top:80px}
+@media(min-width:768px){.contact{padding-block:96px}}
+.contact .kicker{color:rgba(246,247,245,.75)}
+.contact .kicker::before{background:var(--paper)}
+.contact .lede{color:rgba(246,247,245,.78)}
+.contact-in{display:grid;gap:32px}
+@media(min-width:900px){.contact-in{grid-template-columns:minmax(0,1fr) 460px;gap:64px;align-items:start}}
+.form-wrap{display:grid;gap:16px}
+.form{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:24px;display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font-size:var(--t-small);color:var(--ink-2);font-weight:500;line-height:1.55}
+.field input,.field textarea{width:100%;min-height:48px;padding:12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:var(--t-body);line-height:1.5}
+.field textarea{min-height:112px;resize:vertical}
+.field input:hover,.field textarea:hover{border-color:var(--ink-2)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--ink);border-width:2px;padding:11px}
+.err{display:flex;gap:6px;font-size:var(--t-small);line-height:1.55;color:var(--ink);font-weight:500}
+.err::before{content:"!";flex:0 0 auto;width:14px;height:14px;margin-top:3px;border:1px solid var(--ink);border-radius:2px;font-size:10px;line-height:12px;text-align:center;font-weight:600}
+.form-note{font-size:var(--t-small);color:var(--ink-2);line-height:1.55}
+.ok{background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:var(--r);padding:24px;display:grid;gap:8px}
+.ok h3{font-size:var(--t-h3);line-height:1.4}
+.ok p{color:var(--ink-2);line-height:1.68}
+.ok-mail{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+/* ---------- footer ---------- */
+.foot{padding-block:24px;border-top:1px solid var(--line)}
+.foot p{font-size:var(--t-small);line-height:1.55;color:var(--ink-2)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--ink);padding:12px 16px;border:1px solid var(--line);z-index:40}
+.skip:focus{left:8px;top:8px}
+[hidden]{display:none !important}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">ข้ามไปเนื้อหาหลัก</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Loom กลับขึ้นบนสุด"><span class="mark" aria-hidden="true"></span><span class="brand-name">Loom</span></a>
+    <nav class="nav-links" aria-label="เมนูหลัก">
+      <a class="nav-link" href="#proof">หลักฐาน</a>
+      <a class="nav-link" href="#how">วิธีทำงาน</a>
+      <a class="nav-link" href="#pricing">ราคา</a>
+      <a class="nav-link" href="#faq">คำถาม</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#contact">นัดดูระบบ</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="kicker">สำหรับทีมการตลาดที่ต้องเปิดหน้าใหม่ทุกสัปดาห์</p>
+      <h1>เปิดหน้าใหม่ได้เอง ไม่ต้องรอ deploy</h1>
+      <p class="lede">พิมพ์โจทย์เป็นภาษาไทย AI ประกอบหน้าให้จาก design system ของทีมคุณ หน้าใหม่ขึ้นบนเว็บจริงในไม่กี่วินาที สี ฟอนต์ และระยะตรงแบรนด์ทุกหน้า และถ้าประกอบผิด ระบบไม่ยอมบันทึก</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">นัดดูระบบ 20 นาที</a>
+        <a class="link" href="#proof">ดูหลักฐานก่อนก็ได้</a>
+      </div>
+    </div>
+    <div class="hero-proof">
+      <div class="pages">
+        <a class="pg" href="https://loom.131199999.xyz/" target="_blank" rel="noopener">
+          <span class="wf" aria-hidden="true">
+            <span class="wf-head"><span class="wf-dot"></span><span class="wf-dot"></span><span class="wf-dot"></span></span>
+            <span class="wf-bar w9"></span><span class="wf-bar w7"></span><span class="wf-bar w5"></span>
+            <span class="wf-cta"></span>
+          </span>
+          <span class="pg-name">หน้าแรก</span>
+        </a>
+        <a class="pg" href="https://loom.131199999.xyz/why" target="_blank" rel="noopener">
+          <span class="wf" aria-hidden="true">
+            <span class="wf-head"><span class="wf-dot"></span><span class="wf-dot"></span></span>
+            <span class="wf-bar w7"></span>
+            <span class="wf-bar w9"></span><span class="wf-bar w9"></span><span class="wf-bar w3"></span>
+          </span>
+          <span class="pg-name">ทำไมต้อง Loom</span>
+        </a>
+        <a class="pg" href="https://loom.131199999.xyz/pricing" target="_blank" rel="noopener">
+          <span class="wf" aria-hidden="true">
+            <span class="wf-head"><span class="wf-dot"></span><span class="wf-dot"></span></span>
+            <span class="wf-bar w5"></span>
+            <span class="wf-cols"><span class="wf-box"></span><span class="wf-box"></span><span class="wf-box"></span></span>
+          </span>
+          <span class="pg-name">ราคา</span>
+        </a>
+        <a class="pg" href="https://loom.131199999.xyz/blog" target="_blank" rel="noopener">
+          <span class="wf" aria-hidden="true">
+            <span class="wf-head"><span class="wf-dot"></span><span class="wf-dot"></span></span>
+            <span class="wf-bar w7"></span>
+            <span class="wf-list"><span class="wf-rowitem"></span><span class="wf-rowitem"></span><span class="wf-rowitem"></span></span>
+          </span>
+          <span class="pg-name">บทความ</span>
+        </a>
+      </div>
+      <p class="cap">สี่หน้าย่อนี้กดเปิดของจริงได้ อยู่บน loom.131199999.xyz สร้างจากระบบเดียวกันทั้งหมด</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label"><span>ปัญหาและทางออก</span></div>
+      <div class="sec-body">
+        <h2>หน้าใหม่หนึ่งหน้า ไม่ควรกินเวลาทั้งทีม</h2>
+        <p class="lede">แคมเปญเข้ามาทุกสัปดาห์ แต่ทุกหน้าต้องผ่านคิวเดียวคือ dev แก้คำผิดบรรทัดเดียวก็ยังต้องรอ deploy งานที่ควรเสร็จในบ่ายเดียวจึงเลื่อนไปเป็นสัปดาห์หน้า</p>
+        <div class="rows">
+          <div class="rows-head" aria-hidden="true"><span>ที่เจออยู่ทุกวัน</span><span>ที่เปลี่ยนไปเมื่อทีมเปิดหน้าเองได้</span></div>
+          <div class="row"><p class="pain">หน้าแคมเปญเข้าคิว dev เป็นสัปดาห์</p><p class="fix">ทีมคุณเปิดหน้าเองได้ทันทีที่ต้องการ</p></div>
+          <div class="row"><p class="pain">แก้คำผิดบรรทัดเดียว ต้องรอ deploy รอบถัดไป</p><p class="fix">แก้แล้วขึ้นบนเว็บทันที ไม่มี build คั่นกลาง</p></div>
+          <div class="row"><p class="pain">แต่ละหน้าตั้งสีและฟอนต์เอง เว็บเลยดูหลุดแบรนด์</p><p class="fix">ทุกหน้าดึงสี ฟอนต์ และระยะจาก token ชุดเดียวกัน</p></div>
+          <div class="row"><p class="pain">กลัวหน้าที่ AI ทำขึ้นจะเพี้ยนแล้วหลุดขึ้น production</p><p class="fix">ระบบตรวจโครงหน้าและ props ก่อนบันทึก หน้าที่ไม่ผ่านจึงไม่ถูกบันทึก</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label"><span>หลักฐาน</span></div>
+      <div class="sec-body">
+        <h2>ของจริงยังรันอยู่ เปิดตรวจได้ด้วยตัวคุณเอง</h2>
+        <p class="lede">ระบบนี้ทำงานอยู่บนโดเมนของตัวเอง หน้าเว็บทุกหน้าสร้างจาก component ชุดเดียวกัน โดยไม่มีการ deploy คั่นกลางสักครั้ง</p>
+        <div class="figs">
+          <div class="fig"><span class="fig-v num">18</span><span class="fig-l">component ใน design system ชุดเดียว ใช้ซ้ำได้ทุกหน้า</span></div>
+          <div class="fig"><span class="fig-v num">~2 วินาที</span><span class="fig-l">จากสั่งสร้างหน้าถึงเปิดดูได้</span></div>
+          <div class="fig"><span class="fig-v num">0</span><span class="fig-l">deploy ต่อการเพิ่มหน้าใหม่แต่ละหน้า</span></div>
+        </div>
+        <div class="pagerows">
+          <a class="page-row" href="https://loom.131199999.xyz/why" target="_blank" rel="noopener">
+            <span class="page-path">/why</span>
+            <span class="page-desc">ทำไมหน้าจาก component ถึงยังดูดีได้</span>
+            <span class="page-open">เปิดดู</span>
+          </a>
+          <a class="page-row" href="https://loom.131199999.xyz/pricing" target="_blank" rel="noopener">
+            <span class="page-path">/pricing</span>
+            <span class="page-desc">เทียบแพ็กและสิ่งที่ได้ในแต่ละชั้น</span>
+            <span class="page-open">เปิดดู</span>
+          </a>
+          <a class="page-row" href="https://loom.131199999.xyz/blog" target="_blank" rel="noopener">
+            <span class="page-path">/blog</span>
+            <span class="page-desc">บทความ 3 ชิ้น เขียนและเผยแพร่ผ่านระบบเดียวกัน</span>
+            <span class="page-open">เปิดดู</span>
+          </a>
+        </div>
+        <p class="note">ทั้งเว็บมี 7 หน้าและ 3 บทความ เปิดดูได้จากเมนูของเว็บจริง ไม่มีหน้าไหนถูก deploy หลังบ้านแยกออกมา</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label"><span>วิธีทำงาน</span></div>
+      <div class="sec-body">
+        <h2>จากโจทย์ถึงหน้าที่แชร์ได้ ใช้สามขั้น</h2>
+        <div class="tl">
+          <div class="step">
+            <span class="step-kicker num">ขั้นที่ 1</span>
+            <h3>บอกโจทย์เป็นภาษาไทย</h3>
+            <p>บอกว่าอยากได้หน้าอะไร ใครจะอ่าน และมีอะไรต้องอยู่บนนั้น ไม่ต้องเขียนสเปก ไม่ต้องมีแบบ ไม่ต้องเปิดโปรแกรมดีไซน์</p>
+            <p class="small-detail">ใช้เวลาเป็นนาที ไม่ใช่วัน</p>
+          </div>
+          <div class="step">
+            <span class="step-kicker num">ขั้นที่ 2</span>
+            <h3>ระบบประกอบหน้าให้</h3>
+            <p>AI เลือกจาก 18 component ที่ทีมคุณออกแบบไว้ แล้วตรวจ props ของแต่ละตัวก่อนบันทึก หน้าไหนไม่ผ่านการตรวจก็ไม่ถูกบันทึก</p>
+            <p class="small-detail">หน้าเสียจึงไม่มีทางขึ้น production</p>
+          </div>
+          <div class="step">
+            <span class="step-kicker num">ขั้นที่ 3</span>
+            <h3>หน้าใหม่ขึ้นจริง มีลิงก์ให้แชร์ทันที</h3>
+            <p>เปิดดูได้เลย แก้ข้อความและสลับลำดับได้เองทุกเมื่อ โดยไม่มี deploy ตามมา</p>
+            <p class="small-detail">เพิ่มอีกกี่หน้า deploy ก็ยังเป็นศูนย์</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label"><span>ราคา</span></div>
+      <div class="sec-body">
+        <h2>เริ่มจากแพ็กที่พอดีกับทีมตอนนี้</h2>
+        <p class="lede">ทุกแพ็กได้ระบบเดียวกัน ต่างกันที่จำนวนโดเมน จำนวน component ใหม่ที่ทำเพิ่มให้ และความเร็วในการซัพพอร์ต</p>
+        <div class="plans">
+          <div class="plan">
+            <div class="plan-top">
+              <h3>Solo</h3>
+              <p class="plan-who">ทีมเดียว เว็บเดียว</p>
+            </div>
+            <p class="price num"><b>฿1,900</b><span>/ เดือน</span></p>
+            <ul>
+              <li>เว็บ 1 โดเมน</li>
+              <li>หน้าเว็บไม่จำกัดจำนวน</li>
+              <li>18 component มาตรฐาน</li>
+              <li>แก้ข้อความและลำดับหน้าเองได้</li>
+              <li>ซัพพอร์ตทางอีเมล 2 วันทำการ</li>
+            </ul>
+            <a class="btn btn-quiet btn-block" href="#contact">เริ่มด้วยแพ็กนี้</a>
+          </div>
+          <div class="plan plan-pick">
+            <div class="plan-top">
+              <p class="plan-tag">แนะนำสำหรับทีมที่มีแคมเปญตลอดปี</p>
+              <h3>Studio</h3>
+              <p class="plan-who">ทีมการตลาดที่ต้องเปิดหน้าใหม่ทุกสัปดาห์</p>
+            </div>
+            <p class="price num"><b>฿4,900</b><span>/ เดือน</span></p>
+            <ul>
+              <li>เว็บ 3 โดเมน</li>
+              <li>หน้าเว็บไม่จำกัดจำนวน</li>
+              <li>18 component มาตรฐาน + component ใหม่ 2 ตัว/เดือน</li>
+              <li>คีย์ MCP 2 ใบ ให้ AI ทำงานผ่าน API</li>
+              <li>วางโครงหน้าเว็บ 1 ครั้งตอนเริ่ม</li>
+              <li>ซัพพอร์ตทางแชทในวันทำการ</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#contact">นัดคุยแพ็กนี้</a>
+          </div>
+          <div class="plan">
+            <div class="plan-top">
+              <h3>Agency</h3>
+              <p class="plan-who">เอเจนซีที่ดูแลหลายแบรนด์</p>
+            </div>
+            <p class="price num"><b>฿12,900</b><span>/ เดือน</span></p>
+            <ul>
+              <li>จำนวนโปรเจกต์ตามที่ตกลง</li>
+              <li>component ใหม่ 6 ตัว/เดือน</li>
+              <li>คีย์ MCP 10 ใบ</li>
+              <li>แยกชุดสีและฟอนต์ตามแบรนด์ลูกค้า</li>
+              <li>onboarding 2 ชั่วโมง และตอบกลับภายใน 4 ชั่วโมงทำการ</li>
+            </ul>
+            <a class="btn btn-quiet btn-block" href="#contact">คุยเรื่องหลายแบรนด์</a>
+          </div>
+        </div>
+        <p class="note">ราคายังไม่รวม VAT ยกเลิกก่อนรอบบิลถัดไปได้โดยไม่ต้องบอกล่วงหน้าสามเดือน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-grid">
+      <div class="sec-label"><span>คำถาม</span></div>
+      <div class="sec-body">
+        <h2>สี่เรื่องที่คนถามก่อนตัดสินใจ</h2>
+        <div class="faq">
+          <details>
+            <summary><span>ต้องมี dev อยู่ในทีมไหม</span><span class="ic" aria-hidden="true"></span></summary>
+            <p>ตอนเริ่มมีคนช่วยตั้ง design system ครั้งเดียว หลังจากนั้นทีมการตลาดสร้างหน้าและแก้ข้อความเองได้ โดยไม่ต้องเปิดโค้ดเลย</p>
+          </details>
+          <details>
+            <summary><span>ถ้าอยากได้หน้าตาใหม่ที่ระบบยังไม่มี</span><span class="ic" aria-hidden="true"></span></summary>
+            <p>เพิ่ม component ใหม่เข้า design system ครั้งเดียว แล้วใช้ซ้ำได้ทุกหน้าและทุกโปรเจกต์ นี่คืองานที่เหลืออยู่ของ dev ไม่ใช่งานสร้างหน้าปกติ</p>
+          </details>
+          <details>
+            <summary><span>หน้าที่ AI ทำขึ้นจะพังขึ้นเว็บไหม</span><span class="ic" aria-hidden="true"></span></summary>
+            <p>ระบบตรวจ props ของทุก component ก่อนบันทึก หน้าที่ไม่ผ่านการตรวจจะไม่ถูกบันทึก จึงไม่มีทางหลุดขึ้น production</p>
+          </details>
+          <details>
+            <summary><span>หน้าเว็บเก็บไว้ที่ไหน ย้ายออกได้ไหม</span><span class="ic" aria-hidden="true"></span></summary>
+            <p>หน้าเว็บเก็บเป็น JSON อยู่ในฐานข้อมูลของคุณ ส่วนโค้ดของระบบอยู่ใน repo ของคุณ แยกกันชัดเจน ย้ายหรือสำรองข้อมูลได้ตลอด</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-in">
+    <div>
+      <p class="kicker">คุยกัน 20 นาที</p>
+      <h2>เล่าให้ฟังว่าหน้าไหนที่ทำให้ทีมคุณต้องรอ</h2>
+      <p class="lede">เราจะเปิดระบบจริงให้ดู แล้วสั่งสร้างหน้าหนึ่งหน้าให้เห็นกับตา ถ้าไม่ตรงกับงานที่คุณทำ เราบอกตรง ๆ ในสายนั้น</p>
+    </div>
+    <div class="form-wrap">
+      <div class="ok" id="ok" role="status" tabindex="-1" hidden>
+        <h3>ได้รับข้อความแล้ว</h3>
+        <p>เราจะตอบกลับที่ <span class="ok-mail" id="ok-mail"></span> ภายใน 1 วันทำการ</p>
+      </div>
+      <form class="form" id="contact-form" action="#contact" aria-labelledby="contact-title">
+        <div class="field">
+          <label for="email">อีเมลที่ติดต่อกลับ</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required minlength="6" maxlength="200" placeholder="you@company.com" aria-describedby="email-err">
+          <p class="err" id="email-err" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="msg">หน้าใหม่ที่อยากได้คืออะไร</label>
+          <textarea id="msg" name="msg" rows="4" required minlength="12" maxlength="600" placeholder="เช่น หน้าโปรโมชัน 11.11 ที่มีฮีโร่ ตารางราคา และคำถามที่พบบ่อย" aria-describedby="msg-err"></textarea>
+          <p class="err" id="msg-err" role="alert" hidden></p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="send">ส่งข้อความ</button>
+        <p class="form-note">ตอบกลับภายใน 1 วันทำการ ไม่มีอีเมลการตลาดตามมาทีหลัง</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p>© 2026 Loom — ราคาในหน้านี้ยังไม่รวม VAT และฟอร์มติดต่อเป็นตัวอย่าง ยังไม่ได้เชื่อมกับระบบรับอีเมล</p></div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('contact-form');
+  var email=document.getElementById('email');
+  var msg=document.getElementById('msg');
+  var eErr=document.getElementById('email-err');
+  var mErr=document.getElementById('msg-err');
+  var ok=document.getElementById('ok');
+  var okMail=document.getElementById('ok-mail');
+  var send=document.getElementById('send');
+  var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var touched={email:false,msg:false};
+
+  /* ใช้ validation ของเราเอง แต่คงพื้น HTML เดิมไว้ (required/minlength/type) ถ้า JS ตาย */
+  form.noValidate=true;
+
+  function emailMsg(){
+    var v=email.value.trim();
+    if(!v) return 'ยังไม่ได้ใส่อีเมล ใส่เมลที่ติดต่อกลับได้ เช่น you@company.com';
+    if(!EMAIL.test(v)) return 'อีเมลยังไม่ครบ ต้องมี @ และชื่อโดเมน เช่น you@company.com';
+    return '';
+  }
+  function msgMsg(){
+    var v=msg.value.trim();
+    if(!v) return 'เล่าให้ฟังหน่อยว่าอยากได้หน้าแบบไหน';
+    if(v.length<12) return 'เพิ่มอีกนิดให้ครบ 12 ตัวอักษร เช่น หน้าโปรโมชัน 11.11';
+    return '';
+  }
+  function show(input,el,text){
+    if(text){
+      el.textContent=text;
+      el.hidden=false;
+      input.setAttribute('aria-invalid','true');
+    } else {
+      el.textContent='';
+      el.hidden=true;
+      input.removeAttribute('aria-invalid');
+    }
+    return !text;
+  }
+  function check(input,el,fn){ return show(input,el,fn()); }
+
+  email.addEventListener('blur',function(){touched.email=true;check(email,eErr,emailMsg);});
+  msg.addEventListener('blur',function(){touched.msg=true;check(msg,mErr,msgMsg);});
+  email.addEventListener('input',function(){if(touched.email && !eErr.hidden) check(email,eErr,emailMsg);});
+  msg.addEventListener('input',function(){if(touched.msg && !mErr.hidden) check(msg,mErr,msgMsg);});
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    touched.email=true;touched.msg=true;
+    var okEmail=check(email,eErr,emailMsg);
+    var okMsg=check(msg,mErr,msgMsg);
+    if(!okEmail){email.focus();return;}
+    if(!okMsg){msg.focus();return;}
+
+    send.setAttribute('aria-busy','true');
+    send.textContent='กำลังส่ง…';
+    send.disabled=true;
+    window.setTimeout(function(){
+      send.removeAttribute('aria-busy');
+      send.textContent='ส่งข้อความ';
+      send.disabled=false;
+      okMail.textContent=email.value.trim();
+      ok.hidden=false;
+      ok.focus();
+    },900);
+  });
+})();
+</script>
+</body>
+</html>
